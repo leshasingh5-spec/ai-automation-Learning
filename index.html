@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Automation – Topic 1.1</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f3f6fc;color:#182238}
+header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:28px 18px;text-align:center}
+main{max-width:700px;margin:18px auto;padding:0 14px}.card{background:white;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 4px 18px #0001}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+button,a.option{border:0;border-radius:13px;padding:16px;text-align:left;font-size:16px;text-decoration:none;color:#172033;cursor:pointer;min-height:105px}
+small{display:block;margin-top:7px;line-height:1.4}
+.t{background:#e4efff}.d{background:#e5f7e9}.y{background:#ffede5}.s{background:#f0e8ff}
+select{width:100%;padding:12px;margin:10px 0;border:1px solid #bbb;border-radius:8px}
+.action{background:#172554;color:white;width:100%;padding:13px;border:0;border-radius:9px}
+#details,#translate{display:none;line-height:1.6}
+.diagram{background:#edf3ff;padding:14px;border-radius:10px;text-align:center;font-weight:bold}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+</style></head>
+<body>
+<header><b>SMART LEARNING • CHAPTER 1</b><h1>Introduction to AI &amp; AI Automation</h1><p>Choose how you want to learn Topic 1.1</p></header>
+<main>
+<section class="card"><h2>Choose an option</h2><div class="grid">
+<button class="t" onclick="document.getElementById('translate').style.display='block'">🌐 <b>1. Translate</b><small>Translate the topic into another language.</small></button>
+<button class="d" onclick="document.getElementById('details').style.display='block'">📘 <b>2. Deep learning</b><small>Read explanations, examples and a diagram.</small></button>
+<a class="option y" href="https://www.youtube.com/results?search_query=introduction+to+AI+and+AI+automation" target="_blank">▶️ <b>3. YouTube</b><small>Find videos about this topic.</small></a>
+<button class="s" onclick="speak()">🔊 <b>4. Listen</b><small>Hear the topic read aloud.</small></button>
+</div></section>
+<section class="card" id="translate"><h2>Translate</h2><p>Select a language:</p><select id="lang"><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ta">Tamil</option><option value="bn">Bengali</option><option value="mr">Marathi</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="es">Spanish</option><option value="fr">French</option></select><button class="action" onclick="translateText()">Open translation</button></section>
+<section class="card" id="details"><h2>What are AI and AI automation?</h2><p><b>Artificial Intelligence (AI)</b> is technology that helps computers perform tasks such as understanding language, recognising patterns, making predictions and generating content.</p><p><b>AI automation</b> combines AI with software workflows to reduce repetitive work. People still need to check results and make important decisions.</p><div class="diagram">Input / Data → AI understands → Workflow takes action → Human reviews</div><h3>Examples</h3><ul><li><b>Business:</b> Sort customer questions and draft replies for staff to review.</li><li><b>Education:</b> Create practice questions from a lesson.</li><li><b>Healthcare:</b> Organise appointment requests; clinicians make medical decisions.</li><li><b>Engineering:</b> Flag unusual machine sensor readings for inspection.</li></ul><p>AI can make mistakes. Verify important information and protect private data.</p></section>
+<section class="card"><h3>Listen in your language</h3><select id="voice"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option><option value="ta-IN">Tamil</option></select><button class="action" onclick="speak()">▶ Play audio</button><p><button class="action" onclick="speechSynthesis.cancel()">Stop audio</button></p></section>
+</main>
+<script>
+const topic="Introduction to AI and AI automation. Artificial Intelligence is technology that helps computers understand language, recognise patterns, make predictions and generate content. AI automation combines AI with software workflows to reduce repetitive work. People must review important results.";
+function translateText(){let u='https://translate.google.com/?sl=auto&tl='+document.getElementById('lang').value+'&text='+encodeURIComponent(topic)+'&op=translate';window.open(u,'_blank');}
+function speak(){if(!('speechSynthesis'in window)){alert('Text to speech is not supported in this browser.');return;}speechSynthesis.cancel();let x=new SpeechSynthesisUtterance(topic);x.lang=document.getElementById('voice').value;speechSynthesis.speak(x);}
+</script></body></html>
