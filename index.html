@@ -1,37 +1,248 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI Automation – Topic 1.1</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#172554">
+<title>Smart Learning – AI Chapter Companion</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f3f6fc;color:#182238}
-header{background:linear-gradient(120deg,#172554,#2563eb);color:white;padding:28px 18px;text-align:center}
-main{max-width:700px;margin:18px auto;padding:0 14px}.card{background:white;padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 4px 18px #0001}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-button,a.option{border:0;border-radius:13px;padding:16px;text-align:left;font-size:16px;text-decoration:none;color:#172033;cursor:pointer;min-height:105px}
-small{display:block;margin-top:7px;line-height:1.4}
-.t{background:#e4efff}.d{background:#e5f7e9}.y{background:#ffede5}.s{background:#f0e8ff}
-select{width:100%;padding:12px;margin:10px 0;border:1px solid #bbb;border-radius:8px}
-.action{background:#172554;color:white;width:100%;padding:13px;border:0;border-radius:9px}
-#details,#translate{display:none;line-height:1.6}
-.diagram{background:#edf3ff;padding:14px;border-radius:10px;text-align:center;font-weight:bold}
-@media(max-width:430px){.grid{grid-template-columns:1fr}}
-</style></head>
+:root{--navy:#172554;--blue:#2563eb;--ink:#172033;--muted:#64748b;--paper:#fff;--bg:#f3f6fc;--line:#dbe4f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Arial,sans-serif}
+header{background:linear-gradient(125deg,#172554,#2563eb);color:#fff;padding:28px 18px;text-align:center}
+header .eyebrow{font-size:12px;letter-spacing:2px;font-weight:bold;opacity:.9}
+header h1{font-size:clamp(25px,5vw,36px);line-height:1.15;margin:8px auto;max-width:760px}
+header p{margin:8px auto 0;max-width:680px;color:#e7efff}
+main{max-width:900px;margin:18px auto;padding:0 14px 40px}
+.card{background:var(--paper);padding:20px;border-radius:16px;margin:14px 0;box-shadow:0 4px 18px #0000000c;border:1px solid #edf1f7}
+h2{font-size:21px;margin:0 0 10px}h3{font-size:17px;margin:16px 0 7px}
+p{margin:8px 0}.muted,.hint{color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tile{border:0;border-radius:13px;padding:15px;text-align:left;font-size:16px;cursor:pointer;min-height:94px;color:var(--ink)}
+.tile small{display:block;margin-top:6px;line-height:1.4;color:#334155}
+.t1{background:#e4efff}.t2{background:#e5f7e9}.t3{background:#ffede5}.t4{background:#f0e8ff}
+button,.btn{border:0;border-radius:9px;padding:11px 14px;background:var(--navy);color:#fff;font-weight:700;cursor:pointer}
+button.secondary{background:#e8eef9;color:var(--navy);border:1px solid #d4def0}
+button:disabled{opacity:.45;cursor:not-allowed}
+input,select,textarea{width:100%;padding:12px;margin:6px 0 10px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink);font:inherit}
+textarea{min-height:125px;resize:vertical}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1}
+.panel{display:none;border-top:1px solid var(--line);margin-top:18px;padding-top:17px}
+.panel.active{display:block}
+.diagram{background:#edf3ff;padding:14px;border-radius:10px;text-align:center;font-weight:bold;margin:12px 0}
+.status{padding:10px 12px;background:#f1f5f9;border-radius:9px;font-size:13px;margin:8px 0}
+.video-link{display:block;padding:12px 13px;margin:9px 0;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:#1d4ed8;background:#fbfdff}
+.video-link b{display:block;color:#172554}.video-link small{color:#64748b}
+#reader{width:100%;max-width:460px;margin:10px auto}
+.qa{background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:12px;margin:10px 0;white-space:pre-wrap}
+footer{text-align:center;color:#64748b;font-size:12px;padding:16px}
+@media(max-width:520px){.grid{grid-template-columns:1fr}.card{padding:16px}.row{display:block}.row button{width:100%;margin:3px 0}}
+</style>
+</head>
 <body>
-<header><b>SMART LEARNING • CHAPTER 1</b><h1>Introduction to AI &amp; AI Automation</h1><p>Choose how you want to learn Topic 1.1</p></header>
+<header>
+ <div class="eyebrow">SMART LEARNING • YOUR BOOK COMPANION</div>
+ <h1>Learn the Chapter Your Way</h1>
+ <p>Scan a chapter QR code, study in your language, ask questions, listen like a podcast and explore selected videos.</p>
+</header>
 <main>
-<section class="card"><h2>Choose an option</h2><div class="grid">
-<button class="t" onclick="document.getElementById('translate').style.display='block'">🌐 <b>1. Translate</b><small>Translate the topic into another language.</small></button>
-<button class="d" onclick="document.getElementById('details').style.display='block'">📘 <b>2. Deep learning</b><small>Read explanations, examples and a diagram.</small></button>
-<a class="option y" href="https://www.youtube.com/results?search_query=introduction+to+AI+and+AI+automation" target="_blank">▶️ <b>3. YouTube</b><small>Find videos about this topic.</small></a>
-<button class="s" onclick="speak()">🔊 <b>4. Listen</b><small>Hear the topic read aloud.</small></button>
-</div></section>
-<section class="card" id="translate"><h2>Translate</h2><p>Select a language:</p><select id="lang"><option value="hi">Hindi</option><option value="te">Telugu</option><option value="ta">Tamil</option><option value="bn">Bengali</option><option value="mr">Marathi</option><option value="kn">Kannada</option><option value="ml">Malayalam</option><option value="es">Spanish</option><option value="fr">French</option></select><button class="action" onclick="translateText()">Open translation</button></section>
-<section class="card" id="details"><h2>What are AI and AI automation?</h2><p><b>Artificial Intelligence (AI)</b> is technology that helps computers perform tasks such as understanding language, recognising patterns, making predictions and generating content.</p><p><b>AI automation</b> combines AI with software workflows to reduce repetitive work. People still need to check results and make important decisions.</p><div class="diagram">Input / Data → AI understands → Workflow takes action → Human reviews</div><h3>Examples</h3><ul><li><b>Business:</b> Sort customer questions and draft replies for staff to review.</li><li><b>Education:</b> Create practice questions from a lesson.</li><li><b>Healthcare:</b> Organise appointment requests; clinicians make medical decisions.</li><li><b>Engineering:</b> Flag unusual machine sensor readings for inspection.</li></ul><p>AI can make mistakes. Verify important information and protect private data.</p></section>
-<section class="card"><h3>Listen in your language</h3><select id="voice"><option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option><option value="ta-IN">Tamil</option></select><button class="action" onclick="speak()">▶ Play audio</button><p><button class="action" onclick="speechSynthesis.cancel()">Stop audio</button></p></section>
+<section class="card">
+ <h2>Choose how you want to learn</h2>
+ <div class="grid">
+  <button class="tile t1" onclick="showPanel('scan')">▦ <b>1. Scan chapter QR</b><small>Open the chapter content linked to your book.</small></button>
+  <button class="tile t2" onclick="showPanel('translate')">🌐 <b>2. Learn in my language</b><small>Choose Hindi, Telugu, Korean, Tamil, Kannada and more.</small></button>
+  <button class="tile t3" onclick="showPanel('ask')">💬 <b>3. Ask this chapter</b><small>Ask questions and find answers in the loaded chapter.</small></button>
+  <button class="tile t4" onclick="showPanel('audio')">🎧 <b>4. Full chapter podcast</b><small>Listen to the chapter with play, pause and stop controls.</small></button>
+ </div>
+ <div class="panel active" id="scan">
+  <h3>Scan your book's QR code</h3>
+  <p class="hint">Allow camera permission. QR scanning works on a secure HTTPS website (or localhost). A QR code should contain a chapter URL or chapter text.</p>
+  <div class="row"><button onclick="startScanner()">Start camera scanner</button><button class="secondary" onclick="stopScanner()">Stop scanner</button></div>
+  <div id="reader"></div>
+  <div class="status" id="scanStatus">Scanner is not running.</div>
+  <h3>Or paste / load the chapter text</h3>
+  <textarea id="chapterInput" placeholder="Paste the complete chapter text here. This is the source used for translation, audio and chapter questions."></textarea>
+  <div class="row"><button onclick="loadChapter()">Load chapter text</button><button class="secondary" onclick="loadSample()">Load current Topic 1.1 sample</button></div>
+  <div class="status" id="chapterStatus">No full chapter loaded yet.</div>
+ </div>
+ <div class="panel" id="translate">
+  <h3>Translate the loaded chapter</h3>
+  <label for="language">Select your language</label>
+  <select id="language">
+   <option value="hi">Hindi – हिन्दी</option><option value="te">Telugu – తెలుగు</option><option value="ta">Tamil – தமிழ்</option>
+   <option value="kn">Kannada – ಕನ್ನಡ</option><option value="ko">Korean – 한국어</option><option value="ml">Malayalam – മലയാളം</option>
+   <option value="bn">Bengali – বাংলা</option><option value="mr">Marathi – मराठी</option><option value="gu">Gujarati – ગુજરાતી</option>
+   <option value="pa">Punjabi – ਪੰਜਾਬੀ</option><option value="ur">Urdu – اردو</option><option value="es">Spanish</option>
+   <option value="fr">French</option><option value="de">German</option><option value="ja">Japanese – 日本語</option><option value="ar">Arabic – العربية</option>
+  </select>
+  <button onclick="translateChapter()">Translate chapter</button>
+  <p class="hint">Translation opens Google Translate in a new tab. It needs internet access. Very long chapters may need to be translated in sections because external translation pages limit text length. Check technical and specialist terms against the original.</p>
+ </div>
+ <div class="panel" id="ask">
+  <h3>Ask questions from this chapter</h3>
+  <p class="hint">This version searches the chapter text you load and shows the most relevant passage. It does not invent answers. For a conversational AI tutor that explains, creates fresh questions and remembers progress, a secure AI backend/API will need to be connected.</p>
+  <textarea id="questionInput" placeholder="Example: What is AI automation? Give me an example from this chapter."></textarea>
+  <button onclick="askChapter()">Find answer in chapter</button>
+  <div id="answerBox" class="qa" aria-live="polite">Your chapter-based answer will appear here.</div>
+  <h3>Quick revision</h3>
+  <button class="secondary" onclick="makeRevision()">Create a revision question</button>
+  <div id="revisionBox" class="qa">Load a chapter to create a revision prompt.</div>
+ </div>
+ <div class="panel" id="audio">
+  <h3>Full chapter audio / podcast mode</h3>
+  <label for="voiceLanguage">Narration language</label>
+  <select id="voiceLanguage">
+   <option value="en-IN">English (India)</option><option value="hi-IN">Hindi</option><option value="te-IN">Telugu</option>
+   <option value="ta-IN">Tamil</option><option value="kn-IN">Kannada</option><option value="ko-KR">Korean</option>
+   <option value="ml-IN">Malayalam</option><option value="bn-IN">Bengali</option><option value="mr-IN">Marathi</option>
+  </select>
+  <label for="voiceSpeed">Speaking speed</label><input id="voiceSpeed" type="range" min="0.7" max="1.2" step="0.1" value="1">
+  <div class="row"><button onclick="playPodcast()">▶ Play full chapter</button><button class="secondary" onclick="pausePodcast()">Ⅱ Pause / Resume</button><button class="secondary" onclick="stopPodcast()">■ Stop</button></div>
+  <div class="status" id="audioStatus">Ready. Load a complete chapter to listen to the full content.</div>
+  <p class="hint">Audio uses the voices installed on your phone/browser. Telugu, Kannada, Korean and other voices may not be installed on every device. If a voice is missing, install the language's text-to-speech voice in your Android settings.</p>
+ </div>
+</section>
+
+<section class="card">
+ <h2>Selected learning videos</h2>
+ <p class="muted">Six useful starting points for Topic 1.1. Tap any link to open it on YouTube or the official learning site.</p>
+ <a class="video-link" href="https://www.youtube.com/watch?v=bknUn7yMwNI" target="_blank" rel="noopener"><b>1. Google AI Essentials – Introduction to AI</b><small>Beginner-friendly overview of AI, machine learning and generative AI.</small></a>
+ <a class="video-link" href="https://www.youtube.com/watch?v=C7Iu2lcoAQ4" target="_blank" rel="noopener"><b>2. AI and Machine Learning for Everyone – John Savill</b><small>Beginner overview of AI, ML, neural networks, LLMs and agents.</small></a>
+ <a class="video-link" href="https://learn.microsoft.com/en-us/training/modules/explore-ai-basics/" target="_blank" rel="noopener"><b>3. Microsoft Learn – Explore AI Basics</b><small>Structured learning on AI concepts, machine learning and deep learning.</small></a>
+ <a class="video-link" href="https://www.youtube.com/results?search_query=IBM+Technology+what+is+artificial+intelligence+AI+explained" target="_blank" rel="noopener"><b>4. IBM Technology – AI explained</b><small>Search for IBM's concise technology explainers.</small></a>
+ <a class="video-link" href="https://www.youtube.com/results?search_query=Microsoft+Generative+AI+for+Beginners+full+course" target="_blank" rel="noopener"><b>5. Microsoft – Generative AI for Beginners</b><small>Lessons and demonstrations for building an understanding of generative AI.</small></a>
+ <a class="video-link" href="https://www.youtube.com/results?search_query=AI+automation+workflow+beginner+Zapier+Make+n8n" target="_blank" rel="noopener"><b>6. AI automation workflows – beginner tutorials</b><small>Explore practical examples using triggers, actions and automation tools.</small></a>
+</section>
+
+<section class="card">
+ <h2>Extra study features</h2>
+ <ul>
+  <li><b>Chapter progress:</b> mark a chapter complete after reading, listening and revising.</li>
+  <li><b>Study routine:</b> read → listen → answer questions → watch a video → revise.</li>
+  <li><b>QR chapter format:</b> each printed QR code can open its own chapter page or carry a chapter link.</li>
+  <li><b>Accuracy reminder:</b> compare translations and answers with the original chapter, especially for technical terms.</li>
+ </ul>
+ <label><input type="checkbox" id="completed" style="width:auto;margin-right:8px"> I have completed this chapter</label>
+ <div class="status" id="progressStatus">Chapter not marked complete.</div>
+</section>
+<footer>Smart Learning Chapter Companion • Educational support tool</footer>
 </main>
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
 <script>
-const topic="Introduction to AI and AI automation. Artificial Intelligence is technology that helps computers understand language, recognise patterns, make predictions and generate content. AI automation combines AI with software workflows to reduce repetitive work. People must review important results.";
-function translateText(){let u='https://translate.google.com/?sl=auto&tl='+document.getElementById('lang').value+'&text='+encodeURIComponent(topic)+'&op=translate';window.open(u,'_blank');}
-function speak(){if(!('speechSynthesis'in window)){alert('Text to speech is not supported in this browser.');return;}speechSynthesis.cancel();let x=new SpeechSynthesisUtterance(topic);x.lang=document.getElementById('voice').value;speechSynthesis.speak(x);}
-</script></body></html>
+const sample = `Introduction to AI and AI automation
+
+Artificial Intelligence (AI) is technology that helps computers perform tasks such as understanding language, recognising patterns, making predictions and generating content.
+
+AI automation combines AI with software workflows to reduce repetitive work. People still need to check results and make important decisions.
+
+Workflow: Input / Data → AI understands → Workflow takes action → Human reviews.
+
+Examples:
+Business: Sort customer questions and draft replies for staff to review.
+Education: Create practice questions from a lesson.
+Healthcare: Organise appointment requests; clinicians make medical decisions.
+Engineering: Flag unusual machine sensor readings for inspection.
+
+AI can make mistakes. Verify important information and protect private data.`;
+let chapterText = "";
+let scanner = null;
+let scannerRunning = false;
+
+function showPanel(id){
+ document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+function setChapter(text){
+ chapterText=(text||"").trim();
+ document.getElementById('chapterInput').value=chapterText;
+ document.getElementById('chapterStatus').textContent=chapterText ? `Chapter loaded (${chapterText.length.toLocaleString()} characters). Translation, chapter search and audio are ready.` : "No chapter text found.";
+}
+function loadChapter(){setChapter(document.getElementById('chapterInput').value);}
+function loadSample(){setChapter(sample);}
+function handleQrPayload(decoded){
+ const value=(decoded||"").trim();
+ try{
+  const u=new URL(value);
+  const embedded=u.searchParams.get('chapter')||u.searchParams.get('text');
+  if(embedded){setChapter(embedded);document.getElementById('scanStatus').textContent="Chapter text loaded from QR code.";showPanel('ask');return;}
+  document.getElementById('scanStatus').textContent="QR contains a link. Opening chapter link…";
+  window.location.href=value;
+ }catch(e){
+  if(value.length>40){setChapter(value);document.getElementById('scanStatus').textContent="Text loaded from QR code.";showPanel('ask');}
+  else document.getElementById('scanStatus').textContent="This QR does not contain a chapter link or enough chapter text.";
+ }
+}
+async function startScanner(){
+ if(!window.Html5Qrcode){document.getElementById('scanStatus').textContent="Scanner library could not load. Check your internet connection and reload.";return;}
+ if(scannerRunning)return;
+ try{
+  scanner=new Html5Qrcode("reader");
+  await scanner.start({facingMode:"environment"},{fps:10,qrbox:{width:240,height:240}},decoded=>{
+   handleQrPayload(decoded);stopScanner();
+  },()=>{});
+  scannerRunning=true;document.getElementById('scanStatus').textContent="Camera is active. Point it at the chapter QR code.";
+ }catch(err){document.getElementById('scanStatus').textContent="Could not start camera. Allow camera permission and open this page on HTTPS."; }
+}
+async function stopScanner(){
+ if(scanner&&scannerRunning){try{await scanner.stop();await scanner.clear();}catch(e){}}
+ scannerRunning=false;
+}
+function translateChapter(){
+ if(!chapterText){alert("Load or scan a chapter first.");return;}
+ const lang=document.getElementById('language').value;
+ const url="https://translate.google.com/?sl=auto&tl="+encodeURIComponent(lang)+"&text="+encodeURIComponent(chapterText)+"&op=translate";
+ window.open(url,"_blank","noopener");
+}
+function tokenize(s){return (s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(w=>w.length>2);}
+function askChapter(){
+ if(!chapterText){document.getElementById('answerBox').textContent="Please scan a chapter QR code or load the complete chapter text first.";return;}
+ const q=document.getElementById('questionInput').value.trim();
+ if(!q){document.getElementById('answerBox').textContent="Type a question first.";return;}
+ const words=[...new Set(tokenize(q))];
+ const paras=chapterText.split(/\n{1,}|(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>25);
+ const scored=paras.map(p=>({p,score:words.reduce((n,w)=>n+(tokenize(p).includes(w)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+ document.getElementById('answerBox').textContent=scored.length ? "Relevant passage(s) from your chapter:\n\n"+scored.map(x=>"• "+x.p).join("\n\n")+"\n\nThese are source passages, not an AI-generated explanation." : "I could not find a matching passage in the loaded chapter. Try using the chapter's exact keywords or check that the full chapter is loaded.";
+}
+function makeRevision(){
+ if(!chapterText){document.getElementById('revisionBox').textContent="Load a chapter first.";return;}
+ const paras=chapterText.split(/\n{1,}|(?<=[.!?])\s+/).map(x=>x.trim()).filter(x=>x.length>35);
+ const chosen=paras[Math.floor(Math.random()*paras.length)];
+ document.getElementById('revisionBox').textContent=chosen ? "Explain this idea in your own words:\n\n"+chosen : "Add more chapter text to generate a revision prompt.";
+}
+function translatePodcastText(text){return text;}
+function playPodcast(){
+ if(!chapterText){document.getElementById('audioStatus').textContent="Load the complete chapter first.";return;}
+ if(!('speechSynthesis' in window)){document.getElementById('audioStatus').textContent="Text-to-speech is not supported in this browser.";return;}
+ stopPodcast();
+ const lang=document.getElementById('voiceLanguage').value;
+ const intro="Welcome to your chapter learning podcast. Today we are studying. ";
+ const outro="That is the end of this chapter. Thank you for learning. Please revise the key points.";
+ const full=intro+chapterText+". "+outro;
+ const chunks=full.match(/[\s\S]{1,2200}/g)||[full];
+ const voices=speechSynthesis.getVoices();
+ const base=lang.toLowerCase().split('-')[0];
+ const voice=voices.find(v=>v.lang.toLowerCase()===lang.toLowerCase())||voices.find(v=>v.lang.toLowerCase().startsWith(base));
+ let i=0;
+ function next(){
+  if(i>=chunks.length){document.getElementById('audioStatus').textContent="Podcast finished.";return;}
+  const u=new SpeechSynthesisUtterance(chunks[i++]);u.lang=lang;u.rate=parseFloat(document.getElementById('voiceSpeed').value);
+  if(voice)u.voice=voice;
+  u.onend=next;u.onerror=()=>{document.getElementById('audioStatus').textContent="Audio stopped. Check whether this language voice is installed.";};
+  speechSynthesis.speak(u);
+ }
+ document.getElementById('audioStatus').textContent=voice?"Playing full chapter with "+voice.name:"Playing with the device's default voice. If pronunciation is wrong, install the selected language voice in Android settings.";
+ next();
+}
+function pausePodcast(){
+ if(!('speechSynthesis' in window))return;
+ if(speechSynthesis.speaking&&!speechSynthesis.paused){speechSynthesis.pause();document.getElementById('audioStatus').textContent="Podcast paused.";}
+ else if(speechSynthesis.paused){speechSynthesis.resume();document.getElementById('audioStatus').textContent="Podcast resumed.";}
+}
+function stopPodcast(){if('speechSynthesis' in window)speechSynthesis.cancel();document.getElementById('audioStatus').textContent="Audio stopped / ready.";}
+document.getElementById('completed').addEventListener('change',e=>{
+ document.getElementById('progressStatus').textContent=e.target.checked?"Great work! Chapter marked complete on this page.":"Chapter not marked complete.";
+});
+if('speechSynthesis' in window)speechSynthesis.getVoices();
+</script>
+</body>
+    </html>
