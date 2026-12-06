@@ -1,145 +1,198 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Chapter 9 | Human-in-the-Loop Safety Net</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 9 — HITL Safety Net | Learning Hub</title>
 <style>
-:root{--navy:#101a30;--green:#10b981;--ink:#172033;--muted:#64748b;--paper:#f4f7fb}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
-header{background:linear-gradient(135deg,#101a30,#203b61);color:white;padding:42px 20px}
-.wrap{max-width:1050px;margin:auto;padding:0 18px}header h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:8px 0}header p{max-width:780px;color:#dbeafe}
-.kicker{color:#6ee7b7;text-transform:uppercase;letter-spacing:.12em;font-weight:700;font-size:.8rem}
-section{background:white;margin:22px auto;padding:24px;border-radius:18px;box-shadow:0 5px 24px #1020400d}
-h2{margin-top:0;color:#10213b}h3{margin:0 0 6px}.sub{color:var(--muted);margin-top:-8px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.video{border:1px solid #e2e8f0;border-radius:13px;padding:16px;display:flex;flex-direction:column}
-.video p{color:var(--muted);margin:5px 0 14px;flex:1}
-a.btn,button{display:inline-block;border:0;border-radius:9px;padding:10px 14px;background:#0f766e;color:white;text-decoration:none;font-weight:650;cursor:pointer}
-a.btn:hover,button:hover{filter:brightness(1.08)}button.secondary{background:#e2e8f0;color:#172033}
-input[type=file],select{max-width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white}
-.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
-#status{color:var(--muted);font-size:.92rem}#extracted{width:100%;min-height:230px;padding:14px;border:1px solid #cbd5e1;border-radius:10px;font:14px/1.55 ui-monospace,monospace}
-.note{background:#ecfdf5;border-left:4px solid var(--green);padding:12px 14px;border-radius:8px}
-footer{text-align:center;color:var(--muted);padding:24px}
-@media(max-width:600px){section{padding:18px}header{padding:32px 0}}
+:root{--navy:#10213b;--teal:#087f78;--green:#15803d;--red:#b91c1c;--ink:#172033;--muted:#64748b;--bg:#f3f6fb;--line:#dbe3ee}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.58 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+header{background:linear-gradient(135deg,#101a30,#24466e);color:white;padding:40px 18px}
+.wrap{max-width:1100px;margin:auto;padding:0 16px}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.12;margin:8px 0}header p{max-width:850px;color:#dbeafe}.kicker{color:#6ee7b7;font-size:.8rem;font-weight:750;letter-spacing:.13em;text-transform:uppercase}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}nav a{color:white;border:1px solid #ffffff55;padding:7px 11px;border-radius:30px;text-decoration:none;font-size:.9rem}
+section{background:white;margin:20px auto;padding:24px;border-radius:17px;box-shadow:0 5px 24px #1020400c}h2{color:var(--navy);margin:0 0 8px}h3{margin:0 0 7px;color:#1e3555}.muted,.hint{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:13px;padding:16px}.row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:12px 0}
+button,.btn{display:inline-block;border:0;border-radius:9px;padding:10px 14px;background:var(--teal);color:white;text-decoration:none;font-weight:700;cursor:pointer}
+button.alt{background:#e5edf5;color:#18304e}button:disabled{opacity:.5;cursor:not-allowed}select,input[type=file]{padding:10px;border:1px solid #cbd5e1;border-radius:9px;background:white;max-width:100%}
+textarea{width:100%;min-height:115px;padding:12px;border:1px solid #cbd5e1;border-radius:10px;font:15px/1.5 system-ui}
+#pdfText{min-height:190px;font:14px/1.55 ui-monospace,monospace}
+.question{padding:15px 0;border-bottom:1px solid var(--line)}.question:last-child{border:0}
+.options{display:grid;gap:8px;margin-top:10px}.opt{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);border-radius:9px;padding:9px}.opt input{margin-top:5px}
+.feedback{margin-top:8px;font-size:.93rem}.good{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.score{background:#edf7f5;padding:14px;border-radius:10px;margin:12px 0;font-weight:700}
+.pill{display:inline-block;background:#e8eef7;color:#264365;border-radius:30px;padding:3px 9px;font-size:.8rem}
+.note{background:#eff8f7;border-left:4px solid var(--teal);padding:12px 14px;border-radius:8px}
+footer{text-align:center;color:var(--muted);padding:25px}
+@media(max-width:600px){section{padding:17px}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="kicker">Nodonomy AI Systems Curriculum · Phase 4</div>
+<div class="kicker">Nodonomy AI Systems Curriculum · Phase 4 · Advanced Builders</div>
 <h1>Chapter 9: The Human-in-the-Loop (HITL) Safety Net</h1>
-<p>Learn how AI agents can do routine operational work while people approve high-stakes actions. Explore animated explainers, practical workflow videos and a multilingual PDF reader.</p>
+<p>Learn to route AI actions safely, design fast human approval cards, pause and resume workflows securely, and improve systems with a Golden Dataset. Then test your knowledge, play decision games and build a mini-project.</p>
+<nav><a href="#podcast">PDF podcast</a><a href="#videos">Videos</a><a href="#quiz">Quiz & marks</a><a href="#game">Decision game</a><a href="#project">Project</a></nav>
 </div></header>
 <main class="wrap">
 <section>
-<h2>Chapter 9 learning path</h2>
-<p>This chapter focuses on the Maker–Checker pattern, deterministic risk routing, five-second approval cards, durable pause-and-resume checkpoints, cryptographic replay protection and the Golden Dataset feedback flywheel.</p>
-<div class="note"><strong>Suggested order:</strong> Understand AI agents → study human approval → build a pause/resume workflow → review replay protection and feedback.</div>
-</section>
-
-<section>
-<h2>6 YouTube learning resources</h2>
-<p class="sub">Selected to match Chapter 9. Direct videos are labelled; YouTube search links help you find additional animated explainers on the same topic.</p>
+<h2>Chapter map</h2>
 <div class="grid">
-<article class="video"><h3>1. How AI Agents Actually Work — Explained Simply</h3><p>Cinematic animated explainer covering agent actions, validation, permissions, verification and human approval.</p><a class="btn" href="https://www.youtube.com/watch?v=j3Cl0RjK3vo" target="_blank" rel="noopener">Watch animated explainer</a></article>
-<article class="video"><h3>2. Make Your AI Agent Ask Before It Acts</h3><p>Practical n8n human-approval build: refund approval, email approval, timeout behaviour and security checks.</p><a class="btn" href="https://www.youtube.com/watch?v=_LS6JUC2wj0" target="_blank" rel="noopener">Watch n8n tutorial</a></article>
-<article class="video"><h3>3. How to Add Human Approval to AI Agents in n8n (Slack)</h3><p>Shows an AI-drafted email paused for human approval in Slack before Gmail sends it.</p><a class="btn" href="https://www.youtube.com/watch?v=4QrcGOG3dwg" target="_blank" rel="noopener">Watch approval demo</a></article>
-<article class="video"><h3>4. How to Add Human-in-the-Loop in n8n</h3><p>Official n8n walkthrough of human review steps, approval templates and webhook-based pauses.</p><a class="btn" href="https://www.youtube.com/watch?v=NG9bFFNNmQg" target="_blank" rel="noopener">Watch n8n walkthrough</a></article>
-<article class="video"><h3>5. LangGraph: Human Approval, Interrupt & Resume</h3><p>Find animated or visual tutorials explaining interrupt(), saved checkpoints and Command(resume=...).</p><a class="btn" href="https://www.youtube.com/results?search_query=LangGraph+human+in+the+loop+interrupt+resume+animated+tutorial" target="_blank" rel="noopener">Find LangGraph videos</a></article>
-<article class="video"><h3>6. 3D / Animated AI Human-in-the-Loop Explainers</h3><p>Search for 3D workflow animations explaining AI risk routing, human review, approval gates and safety controls.</p><a class="btn" href="https://www.youtube.com/results?search_query=human+in+the+loop+AI+3D+animation+explainer" target="_blank" rel="noopener">Find 3D animations</a></article>
+<div class="card"><span class="pill">9.1</span><h3>Why pure autonomy fails</h3><p>At 2,000 daily actions, a 5% error rate can mean 100 incidents per day. Maker–Checker governance routes risky writes to a human.</p></div>
+<div class="card"><span class="pill">9.2</span><h3>Three-lane risk router</h3><p>Lane A: Auto-Run. Lane B: Async Draft. Lane C: Hard HITL Pause.</p></div>
+<div class="card"><span class="pill">9.3</span><h3>Five-second approval card</h3><p>Risk Reason Tag, Side-by-Side Diff, and Approve / Edit / Reject + Reason.</p></div>
+<div class="card"><span class="pill">9.4</span><h3>Pause and resume</h3><p>Durable checkpoints, fail-closed expiry timers, HMAC-SHA256 one-time tokens and idempotency keys.</p></div>
+<div class="card"><span class="pill">9.5</span><h3>Golden Dataset flywheel</h3><p>Store Input Context, AI Draft, Human Approved Final and Rejection Reason; replay cases in weekly evaluations.</p></div>
+<div class="card"><span class="pill">9.6–9.9</span><h3>Mind games, scope and venture</h3><p>Race conditions, rubber-stamping, real-world use cases, practical applications and the 14-month scale roadmap.</p></div>
 </div>
 </section>
 
-<section>
-<h2>PDF-to-podcast reader</h2>
-<p>Choose a chapter PDF. The page extracts selectable text in your browser and reads it aloud using the speech voices installed on your device.</p>
-<div class="controls"><input id="pdfFile" type="file" accept="application/pdf"></div>
-<div class="controls"><label for="voiceSelect"><strong>Reading language / voice:</strong></label><select id="voiceSelect"><option value="">Load voices…</option></select></div>
-<div class="controls">
-<button id="readBtn">▶ Read aloud</button><button class="secondary" id="pauseBtn">Ⅱ Pause</button><button class="secondary" id="resumeBtn">▶ Resume</button><button class="secondary" id="stopBtn">■ Stop</button>
+<section id="podcast">
+<h2>PDF-to-podcast — multilingual reader</h2>
+<p class="muted">Upload the Chapter 9 PDF, extract its text, choose a language and play it aloud. The PDF is processed in your browser.</p>
+<div class="row"><input id="pdfFile" type="file" accept="application/pdf"><button id="extractBtn">Extract PDF text</button></div>
+<div class="row">
+<label for="language"><strong>Choose reading language</strong></label>
+<select id="language">
+<option value="en-US">English</option><option value="hi-IN">Hindi — हिन्दी</option>
+<option value="te-IN">Telugu — తెలుగు</option><option value="kn-IN">Kannada — ಕನ್ನಡ</option>
+<option value="ko-KR">Korean — 한국어</option><option value="mr-IN">Marathi — मराठी</option>
+<option value="ur-PK">Urdu — اردو</option>
+</select>
+<label for="voice"><strong>Available voice</strong></label><select id="voice"><option value="">Loading voices…</option></select>
+<button class="alt" id="refreshVoices">Refresh voices</button>
 </div>
-<p id="status" aria-live="polite">Select a PDF to begin.</p>
-<textarea id="extracted" placeholder="Extracted chapter text will appear here. You can also paste text into this box and use Read aloud." spellcheck="false"></textarea>
-<div class="controls"><button class="secondary" id="extractBtn">Extract PDF text</button></div>
-<p class="sub">Language availability depends on your browser, operating system and installed text-to-speech voices. If a language is missing, install a voice for it in your device settings and reopen this page. Large PDFs may take a little time to extract.</p>
+<div class="row"><button id="speak">▶ Play podcast</button><button class="alt" id="pause">Ⅱ Pause</button><button class="alt" id="resume">▶ Resume</button><button class="alt" id="stop">■ Stop</button></div>
+<p id="voiceStatus" class="note" aria-live="polite">Checking installed speech voices…</p>
+<p id="pdfStatus" class="muted" aria-live="polite">Choose a PDF to begin.</p>
+<textarea id="pdfText" placeholder="Extracted text appears here. You can also paste text here to listen." spellcheck="false"></textarea>
+<p class="hint">If the selected language has no voice, install its text-to-speech voice in Android Settings (Text-to-speech output / Speech Services by Google), then return here and tap Refresh voices. Voice availability depends on your device and browser. This page does not translate English PDF text: it reads the extracted text in the selected voice. For a translated podcast, first paste or upload a translated version of the chapter.</p>
 </section>
 
-<section>
-<h2>Chapter 9 quick revision</h2>
-<div class="grid">
-<div><h3>3 risk lanes</h3><p><strong>Lane A:</strong> Auto-run low-risk work. <strong>Lane B:</strong> Save medium-risk work as a draft for sign-off. <strong>Lane C:</strong> Pause high-risk actions for explicit human approval.</p></div>
-<div><h3>5-second approval card</h3><p>Show the exact risk reason, a side-by-side current/proposed diff, and Approve, Edit or Reject with Reason actions.</p></div>
-<div><h3>Pause and resume</h3><p>Persist a durable checkpoint, release compute while waiting, verify signed callbacks and use idempotency keys to prevent duplicate actions.</p></div>
-<div><h3>Golden Dataset</h3><p>Record input context, AI draft, human-approved final output and rejection reason. Replay corrections in evaluation runs.</p></div>
+<section id="videos">
+<h2>Chapter 9 animated video finder</h2>
+<p class="muted">Choose a language. Each subtopic opens a targeted YouTube search. Search results vary by region and may include explainers, animation and practical demos. Direct video links are included only where a relevant video was verified.</p>
+<div class="row"><label for="videoLang"><strong>Video language</strong></label>
+<select id="videoLang"><option value="English">English</option><option value="Hindi">Hindi</option><option value="Telugu">Telugu</option><option value="Korean">Korean</option><option value="Kannada">Kannada</option><option value="Marathi">Marathi</option><option value="Urdu">Urdu</option></select></div>
+<div id="videoList" class="grid"></div>
+<div class="note"><strong>Verified Hindi starting video:</strong> <a href="https://www.youtube.com/watch?v=gV0VsYVBZe4" target="_blank" rel="noopener">N8N AI Agents Masterclass 2.0 in Hindi — Automation vs AI Agent</a>. Its description specifically includes the human-in-the-loop idea: AI recommends, a human authorizes, automation executes. It is a relevant foundation, not a complete coverage of every Chapter 9 security detail.</div>
+</section>
+
+<section id="quiz">
+<h2>Chapter 9 knowledge quiz</h2><p class="muted">10 questions · 1 mark each · automatic marking and explanations.</p>
+<div id="quizQuestions"></div>
+<div class="row"><button id="submitQuiz">Submit answers & calculate marks</button><button class="alt" id="resetQuiz">Try again</button></div>
+<div id="quizScore" aria-live="polite"></div>
+</section>
+
+<section id="game">
+<h2>HITL decision game</h2><p class="muted">Choose the safest Chapter 9 response in each operational situation. Each correct decision earns 2 marks.</p>
+<div id="gameQuestions"></div>
+<div class="row"><button id="submitGame">Check game answers</button><button class="alt" id="resetGame">Restart game</button></div>
+<div id="gameScore" aria-live="polite"></div>
+</section>
+
+<section id="project">
+<h2>Mini-project: Build a safe refund approval workflow</h2>
+<p>Design a workflow for an AI agent that drafts a ₹14,500 customer refund. Your submission should reflect the Chapter 9 architecture. Enter your design below, then use the checklist to score your own deliverables. Each checked item earns 2 marks (10 marks total).</p>
+<textarea id="projectAnswer" placeholder="Describe: risk lane, approval card, checkpoint, timeout, HMAC and idempotency safeguards, audit feedback…"></textarea>
+<div id="projectRubric" class="options">
+<label class="opt"><input type="checkbox" class="rubric"> Correctly routes a ₹14,500 refund to Lane C because it exceeds ₹10,000.</label>
+<label class="opt"><input type="checkbox" class="rubric"> Includes Risk Reason Tag, Side-by-Side Diff and Approve / Edit / Reject + Reason.</label>
+<label class="opt"><input type="checkbox" class="rubric"> Saves a durable checkpoint and releases compute while waiting.</label>
+<label class="opt"><input type="checkbox" class="rubric"> Uses fail-closed expiry, HMAC-SHA256 one-time token and idempotency key.</label>
+<label class="opt"><input type="checkbox" class="rubric"> Logs the four Golden Dataset fields for future evaluation.</label>
 </div>
+<div class="row"><button id="scoreProject">Score project checklist</button></div><div id="projectScore" aria-live="polite"></div>
+<p class="hint">This is a self-assessment rubric, not an AI grader: marks are based on the deliverables you confirm. Do not include real customer data, secrets or payment credentials.</p>
 </section>
 </main>
-<footer>Chapter 9 study companion · PDF text stays in your browser; no server upload is performed by this page.</footer>
+<footer>Chapter 9 learning companion · Based on Nodonomy_Chapter_9_HITL_Safety_Net_With_QR.pdf</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 (() => {
- const fileInput=document.getElementById('pdfFile');
- const textArea=document.getElementById('extracted');
- const status=document.getElementById('status');
- const voiceSelect=document.getElementById('voiceSelect');
- let voices=[];
- if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';}
- function loadVoices(){
-   if(!('speechSynthesis' in window)){status.textContent='Speech synthesis is not supported in this browser.';return;}
-   voices=speechSynthesis.getVoices();
-   const preferred=['en','hi','te','kn','ko','mr','ur'];
-   voiceSelect.innerHTML='';
-   const groups=[];
-   preferred.forEach(lang=>voices.filter(v=>v.lang.toLowerCase().startsWith(lang)).forEach(v=>groups.push(v)));
-   const ordered=[...groups,...voices.filter(v=>!groups.includes(v))];
-   if(!ordered.length){voiceSelect.add(new Option('No installed voices found',''));}
-   ordered.forEach(v=>voiceSelect.add(new Option(v.name+' — '+v.lang,v.name)));
-   if(!ordered.length) return;
-   const english=ordered.find(v=>v.lang.toLowerCase().startsWith('en'));
-   if(english) voiceSelect.value=english.name;
+const $=id=>document.getElementById(id);
+if(window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+/* Multilingual speech: choose a real installed voice matching the selected BCP-47 language. */
+let voices=[];
+const langNames={'en-US':'English','hi-IN':'Hindi','te-IN':'Telugu','kn-IN':'Kannada','ko-KR':'Korean','mr-IN':'Marathi','ur-PK':'Urdu'};
+function refreshVoices(){
+ if(!('speechSynthesis' in window)){ $('voiceStatus').textContent='This browser does not support speech synthesis.';return; }
+ voices=speechSynthesis.getVoices();
+ const wanted=$('language').value, base=wanted.split('-')[0];
+ const matching=voices.filter(v=>v.lang.toLowerCase().startsWith(base));
+ $('voice').innerHTML='';
+ if(!matching.length){
+   $('voice').add(new Option('No '+langNames[wanted]+' voice installed',''));
+   $('voiceStatus').textContent='No '+langNames[wanted]+' voice was found on this device. Install that language voice in Android text-to-speech settings, then tap Refresh voices.';
+ } else {
+   matching.forEach(v=>$('voice').add(new Option(v.name+' ('+v.lang+')',v.name)));
+   $('voiceStatus').textContent=matching.length+' '+langNames[wanted]+' voice(s) available. Selected voice will be used.';
  }
- if('speechSynthesis' in window){loadVoices();speechSynthesis.onvoiceschanged=loadVoices;}
- fileInput.addEventListener('change',()=>{status.textContent=fileInput.files[0]?'Selected: '+fileInput.files[0].name:'Select a PDF to begin.';});
- document.getElementById('extractBtn').addEventListener('click',async()=>{
-   const file=fileInput.files[0];
-   if(!file){status.textContent='Please choose a PDF first.';return;}
-   if(!window.pdfjsLib){status.textContent='PDF reader library did not load. Check your internet connection and reload.';return;}
-   try{
-     status.textContent='Reading PDF…';
-     const data=new Uint8Array(await file.arrayBuffer());
-     const pdf=await pdfjsLib.getDocument({data}).promise;
-     let pages=[];
-     for(let i=1;i<=pdf.numPages;i++){
-       status.textContent='Extracting page '+i+' of '+pdf.numPages+'…';
-       const page=await pdf.getPage(i);
-       const content=await page.getTextContent();
-       pages.push(content.items.map(item=>item.str).join(' '));
-     }
-     textArea.value=pages.join('\n\n');
-     status.textContent='Extracted '+pdf.numPages+' page(s). Choose a voice and press Read aloud.';
-   }catch(e){status.textContent='Could not extract this PDF: '+e.message;}
- });
- document.getElementById('readBtn').addEventListener('click',()=>{
-   if(!('speechSynthesis' in window)){status.textContent='Speech synthesis is not supported.';return;}
-   const text=textArea.value.trim();
-   if(!text){status.textContent='Extract a PDF or paste text first.';return;}
-   speechSynthesis.cancel();
-   const selected=voices.find(v=>v.name===voiceSelect.value);
-   // Split into manageable chunks to avoid browser speech-length limits.
-   const chunks=text.match(/[\s\S]{1,2500}?(?:\s|$)/g)||[text];
-   chunks.forEach(chunk=>{
-     const utterance=new SpeechSynthesisUtterance(chunk);
-     if(selected){utterance.voice=selected;utterance.lang=selected.lang;}
-     speechSynthesis.speak(utterance);
-   });
-   status.textContent='Reading aloud. Use Pause, Resume or Stop as needed.';
- });
- document.getElementById('pauseBtn').addEventListener('click',()=>speechSynthesis.pause());
- document.getElementById('resumeBtn').addEventListener('click',()=>speechSynthesis.resume());
- document.getElementById('stopBtn').addEventListener('click',()=>speechSynthesis.cancel());
-})();
-</script>
-</body>
-</html>
+}
+if('speechSynthesis' in window){speechSynthesis.onvoiceschanged=refreshVoices;setTimeout(refreshVoices,500);setTimeout(refreshVoices,1500);}
+$('refreshVoices').onclick=refreshVoices;
+$('language').onchange=refreshVoices;
+$('extractBtn').onclick=async()=>{
+ const f=$('pdfFile').files[0]; if(!f){$('pdfStatus').textContent='Choose the chapter PDF first.';return;}
+ if(!window.pdfjsLib){$('pdfStatus').textContent='PDF reader library did not load. Connect to the internet and reload.';return;}
+ try{ $('pdfStatus').textContent='Extracting PDF…';const pdf=await pdfjsLib.getDocument({data:new Uint8Array(await f.arrayBuffer())}).promise;let out=[];
+ for(let n=1;n<=pdf.numPages;n++){ $('pdfStatus').textContent='Extracting page '+n+' / '+pdf.numPages;const page=await pdf.getPage(n);const c=await page.getTextContent();out.push(c.items.map(x=>x.str).join(' '));}
+ $('pdfText').value=out.join('\n\n');$('pdfStatus').textContent='Extracted '+pdf.numPages+' pages. Select a voice and play.';
+ }catch(e){$('pdfStatus').textContent='PDF extraction failed: '+e.message;}
+};
+$('speak').onclick=()=>{
+ const content=$('pdfText').value.trim();if(!content){$('pdfStatus').textContent='Extract a PDF or paste text first.';return;}
+ if(!('speechSynthesis' in window)){ $('pdfStatus').textContent='Speech synthesis is not supported.';return;}
+ const lang=$('language').value, base=lang.split('-')[0], voiceName=$('voice').value;
+ const selected=voices.find(v=>v.name===voiceName);
+ if(!selected || !selected.lang.toLowerCase().startsWith(base)){
+   refreshVoices();$('pdfStatus').textContent='Playback not started: install/select a '+langNames[lang]+' voice first. The page will not silently use an English voice.';return;
+ }
+ speechSynthesis.cancel();
+ const chunks=content.match(/[\s\S]{1,1800}(?:\s|$)/g)||[content];
+ chunks.forEach(chunk=>{const u=new SpeechSynthesisUtterance(chunk);u.voice=selected;u.lang=lang;speechSynthesis.speak(u);});
+ $('pdfStatus').textContent='Reading in '+langNames[lang]+'.';
+};
+$('pause').onclick=()=>speechSynthesis.pause();$('resume').onclick=()=>speechSynthesis.resume();$('stop').onclick=()=>speechSynthesis.cancel();
+
+/* Language-targeted YouTube searches, grouped by chapter subtopic. */
+const topics=[
+ ['9.1 · Why pure autonomy fails','human in the loop AI maker checker risk animation explainer'],
+ ['9.2 · Three-lane risk router','AI agent risk routing auto approve human review workflow animation'],
+ ['9.3 · Five-second approval card','Slack Teams human approval card side by side diff tutorial animation'],
+ ['9.4 · Pause, resume & security','LangGraph interrupt resume checkpoint HMAC webhook idempotency tutorial'],
+ ['9.5 · Golden Dataset feedback','AI human feedback dataset evaluation feedback loop animated explainer'],
+ ['9.6 · Race conditions & rubber-stamping','webhook duplicate payment idempotency race condition human approval tutorial'],
+ ['9.7–9.9 · Applications & business workflow','enterprise AI governance human approval finance healthcare invoice workflow explainer']
+];
+const terms={
+ English:['human in the loop AI animation','AI risk routing workflow animation','Slack Teams approval card tutorial','LangGraph interrupt resume checkpoint tutorial','AI human feedback dataset feedback loop animation','webhook idempotency race condition tutorial','enterprise AI governance use cases animation'],
+ Hindi:['AI में human in the loop समझाइए animation','AI risk routing workflow हिंदी','Slack Teams approval workflow हिंदी tutorial','LangGraph interrupt resume checkpoint हिंदी','AI feedback dataset हिंदी animation','webhook idempotency race condition हिंदी','enterprise AI governance finance healthcare हिंदी'],
+ Telugu:['AI human in the loop తెలుగు వివరణ animation','AI risk routing workflow తెలుగు','human approval workflow తెలుగు tutorial','LangGraph interrupt resume తెలుగు','AI feedback dataset తెలుగు','webhook idempotency race condition తెలుగు','AI governance finance healthcare తెలుగు'],
+ Korean:['휴먼 인 더 루프 AI 애니메이션 설명','AI 위험 라우팅 워크플로 애니메이션','슬랙 팀즈 승인 카드 튜토리얼','LangGraph interrupt resume 체크포인트 한국어','AI 피드백 데이터셋 평가 루프 애니메이션','웹훅 멱등성 중복 결제 경쟁 상태','기업 AI 거버넌스 금융 의료 사례'],
+ Kannada:['AI human in the loop ಕನ್ನಡ ವಿವರಣೆ','AI risk routing workflow ಕನ್ನಡ','human approval workflow ಕನ್ನಡ tutorial','LangGraph interrupt resume ಕನ್ನಡ','AI feedback dataset ಕನ್ನಡ','webhook idempotency race condition ಕನ್ನಡ','AI governance finance healthcare ಕನ್ನಡ'],
+ Marathi:['AI human in the loop मराठी स्पष्टीकरण','AI risk routing workflow मराठी','human approval workflow मराठी tutorial','LangGraph interrupt resume मराठी','AI feedback dataset मराठी','webhook idempotency race condition मराठी','AI governance finance healthcare मराठी'],
+ Urdu:['AI human in the loop اردو وضاحت','AI risk routing workflow اردو','human approval workflow اردو tutorial','LangGraph interrupt resume اردو','AI feedback dataset اردو','webhook idempotency race condition اردو','AI governance finance healthcare اردو']
+};
+function renderVideos(){
+ const l=$('videoLang').value, arr=terms[l];$('videoList').innerHTML='';
+ topics.forEach((t,i)=>{const a=document.createElement('a');a.className='btn';a.target='_blank';a.rel='noopener';a.href='https://www.youtube.com/results?search_query='+encodeURIComponent(arr[i]+' 3D animation animated explainer');a.textContent='Find '+l+' videos ↗';
+ const d=document.createElement('article');d.className='card';const h=document.createElement('h3');h.textContent=t[0];const p=document.createElement('p');p.className='muted';p.textContent='Search focus: '+arr[i];d.append(h,p,a);$('videoList').append(d);});
+}
+$('videoLang').onchange=renderVideos;renderVideos();
+
+/* Source-grounded quiz: one mark per correct response. */
+const qs=[
+ ['At 2,000 daily actions, what does a 5% error rate produce?',['10 incidents/day','50 incidents/day','100 incidents/day','200 incidents/day'],2,'5% of 2,000 is 100 incidents per day.'],
+ ['Which role does the LLM play in the Maker–Checker pattern?',['Final approver','Fast Maker that gathers context and drafts payloads','Payment gateway','Audit regulator'],1,'The LLM prepares context, diffs and drafts; deterministic policy and a human checker govern risky writes.'],
+ ['A read-only query or reversible action under ₹2,000 with confidence ≥0.92 belongs to which lane?',['Lane A: Auto-Run','Lane B: Async Draft','Lane C: Hard HITL Pause','No lane'],0,'The PDF assigns read-only/internal/reversible low-risk actions meeting the confidence threshold to Lane A.'],
+ ['An external customer reply or CRM update is described as which route?',['Lane A auto-run','Lane B async draft','Lane C hard pause always','Delete the action'],1,'Lane B saves the payload as a Gmail/CRM draft or queues it for sign-off.'],
+ ['A ₹25,000 payout should be routed to:',['Lane A','Lane B','Lane C: Hard HITL Pause','Auto-execute if confidence is high'],2,'Financial payouts above ₹10,000 are Lane C in the chapter.'],
+ ['Which three elements are mandatory on the 5-Second Approval Card?',['Risk Reason Tag, Side-by-Side Diff, Approve/Edit/Reject+Reason','User avatar, chart, export button','Password, OTP, invoice PDF','Approve button only'],0,'The chapter names these three anti-rubber-stamp elements.'],
+ ['What should happen when the approval SLA timer expires?',['Auto-approve','Keep the worker running indefinitely','Fail closed, cancel safely and alert','Retry payment automatically'],2,'The workflow must fail closed rather than auto-approve.'],
+ ['Which security combination prevents duplicate execution after a webhook retry?',['CSS and HTML','Single-use HMAC nonce and deterministic idempotency key','Longer prompt and higher temperature','More approval buttons'],1,'The mind game solution consumes the checkpoint atomically with a single-use HMAC nonce and passes an idempotency key to the payment API.'],
+ ['Which four fields form the Golden Dataset tuple?',['User, Password, Token, URL','Input_Context, AI_Draft, Human_Approved_Final, Rejection_Reason','Model, GPU, RAM, Latency','Prompt, Browser, Cookie, IP'],1,'These are the four structured fields captured from human edits and rejections.'],
+ ['Which is listed as out of scope for this HITL architecture?',['Application-layer approval gates','Asynchronous approval windows','Sub-second real-time control loops under 500 ms','Cryptographic audit trails'],2,'The PDF says the approach is not suited for sub-500 ms real-time control loops.']
+];
+function buildQuiz(){const host=$('quizQuestions');host.innerHTML=''
